@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organización Académica y Bienestar Estudiantil</title>
+  <style>
+    /* ====== ESTILOS GENERALES ====== */
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7ff;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(90deg, #6a5af9, #ff6b6b);
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      animation: slideDown 1s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #ffe7a0; }
+
+    section {
+      padding: 50px 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      margin-top: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { color: #6a5af9; }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 315px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #6a5af9;
+      color: white;
+      margin-top: 50px;
+    }
+
+    /* ====== FORMULARIO DE TAREAS ====== */
+    #tareas {
+      background: #f9f9ff;
+      border: 2px dashed #6a5af9;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button {
+      background: #6a5af9;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background: #5644d8; }
+
+    .tarea {
+      background: #eef;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .comentario {
+      margin-left: 20px;
+      background: #fff;
+      border-left: 4px solid #6a5af9;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Organización Académica y Bienestar Estudiantil</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#objetivos">Objetivos</a>
+      <a href="#bienestar">Bienestar</a>
+      <a href="#video">Video</a>
+      <a href="#tareas">Tareas</a>
+    </nav>
+  </header>
+
+  <section id="inicio">
+    <h2>Inicio</h2>
+    <p>Bienvenido a nuestra plataforma educativa. Este proyecto tiene como propósito ayudar a los estudiantes a organizar su vida académica y cuidar su bienestar personal para alcanzar un equilibrio entre el estudio y la salud mental.</p>
+    <img src="https://cdn3d.iconscout.com/3d/premium/thumb/student-studying-3d-illustration-download-in-png-blend-fbx-gltf-file-formats--young-person-learning-education-pack-illustrations-4754039.png" alt="Ilustración de estudiante">
+  </section>
+
+  <section id="objetivos">
+    <h2>Objetivos del Proyecto</h2>
+    <ul>
+      <li>Promover la organización y planificación académica en los estudiantes.</li>
+      <li>Fomentar el bienestar emocional y físico mediante el equilibrio entre estudio y descanso.</li>
+      <li>Desarrollar hábitos saludables y técnicas efectivas de aprendizaje.</li>
+    </ul>
+    <img src="https://cdn3d.iconscout.com/3d/premium/thumb/goal-target-3d-illustration-download-in-png-blend-fbx-gltf-file-formats--objective-goals-mission-aim-business-pack-illustrations-4770073.png" alt="Objetivos">
+  </section>
+
+  <section id="bienestar">
+    <h2>Bienestar Estudiantil</h2>
+    <p>El bienestar estudiantil incluye aspectos emocionales, sociales y físicos. Es importante mantener una buena alimentación, descansar correctamente y tener espacios de recreación.</p>
+    <img src="https://cdn3d.iconscout.com/3d/premium/thumb/self-care-3d-illustration-download-in-png-blend-fbx-gltf-file-formats--taking-care-of-yourself-personal-mental-health-pack-illustrations-4674584.png" alt="Bienestar estudiantil">
+  </section>
+
+  <section id="video">
+    <h2>Video Educativo: Cómo organizar tu estudio</h2>
+    <iframe src="https://www.youtube.com/embed/nv8l2aVtH8w" allowfullscreen></iframe>
+  </section>
+
+  <section id="tareas">
+    <h2>Sube tu tarea</h2>
+    <input type="text" id="nombre" placeholder="Tu nombre">
+    <textarea id="descripcion" rows="3" placeholder="Descripción de la tarea..."></textarea>
+    <input type="file" id="archivo">
+    <button onclick="subirTarea()">Subir tarea</button>
+
+    <h3>Tareas subidas:</h3>
+    <div id="lista-tareas"></div>
+  </section>
+
+  <footer>
+    © 2025 Proyecto Escolar - Organización Académica y Bienestar Estudiantil
+  </footer>
+
+  <script>
+    const lista = document.getElementById("lista-tareas");
+
+    function subirTarea() {
+      const nombre = document.getElementById("nombre").value;
+      const desc = document.getElementById("descripcion").value;
+      const archivo = document.getElementById("archivo").files[0];
+
+      if (!nombre || !desc || !archivo) {
+        alert("Por favor completa todos los campos.");
+        return;
+      }
+
+      const tareaDiv = document.createElement("div");
+      tareaDiv.className = "tarea";
+      tareaDiv.innerHTML = `
+        <strong>${nombre}</strong>: ${desc}<br>
+        <small>Archivo: ${archivo.name}</small><br>
+        <textarea class="comentario-input" placeholder="Escribe un comentario..."></textarea>
+        <button onclick="comentar(this)">Comentar</button>
+        <div class="comentarios"></div>
+      `;
+      lista.appendChild(tareaDiv);
+
+      document.getElementById("nombre").value = "";
+      document.getElementById("descripcion").value = "";
+      document.getElementById("archivo").value = "";
+
+      alert("✅ Tarea subida con éxito. ¡Te notificaremos si alguien comenta!");
+    }
+
+    function comentar(btn) {
+      const input = btn.previousElementSibling;
+      const texto = input.value.trim();
+      if (!texto) return alert("Escribe un comentario antes de enviarlo.");
+      const div = btn.nextElementSibling;
+      const comentario = document.createElement("div");
+      comentario.className = "comentario";
+      comentario.innerText = texto;
+      div.appendChild(comentario);
+      input.value = "";
+      alert("🔔 El autor de la tarea ha recibido una notificación de tu comentario.");
+    }
+  </script>
+</body>
+</html>
